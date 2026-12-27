@@ -186,13 +186,19 @@ auto OGRGRASSDataSource::Open(const char *pszNewName, bool /*bUpdate*/,
 /************************************************************************/
 /*                           TestCapability()                           */
 /************************************************************************/
-#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+auto OGRGRASSDataSource::TestCapability(const char * /* pszCap*/) const -> bool
+#elif GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
 auto OGRGRASSDataSource::TestCapability(const char * /* pszCap*/) const -> int
 #else
 auto OGRGRASSDataSource::TestCapability(const char * /* pszCap*/) -> int
 #endif
 {
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+    return false;
+#else
     return FALSE;
+#endif
 }
 
 /************************************************************************/

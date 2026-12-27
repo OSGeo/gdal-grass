@@ -67,7 +67,10 @@ class OGRGRASSLayer final : public OGRLayer
     }
 #endif
 
-#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+    auto GetSpatialRef() const -> const OGRSpatialReference * override;
+    auto TestCapability(const char *) const -> bool override;
+#elif GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
     auto GetSpatialRef() const -> const OGRSpatialReference * override;
     auto TestCapability(const char *) const -> int override;
 #else
@@ -169,7 +172,10 @@ class OGRGRASSDataSource final : public OGRDataSource
         return nLayers;
     }
 
-#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+    auto GetLayer(int) const -> const OGRLayer * override;
+    auto TestCapability(const char *) const -> bool override;
+#elif GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
     auto GetLayer(int) const -> const OGRLayer * override;
     auto TestCapability(const char *) const -> int override;
 #else

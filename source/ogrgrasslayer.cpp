@@ -1088,29 +1088,55 @@ auto OGRGRASSLayer::GetExtent(OGREnvelope *psExtent, int /*bForce*/) -> OGRErr
 /************************************************************************/
 /*                           TestCapability()                           */
 /************************************************************************/
-#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+auto OGRGRASSLayer::TestCapability(const char *pszCap) const -> bool
+#elif GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,12,0)
 auto OGRGRASSLayer::TestCapability(const char *pszCap) const -> int
 #else
 auto OGRGRASSLayer::TestCapability(const char *pszCap) -> int
 #endif
 {
     if (EQUAL(pszCap, OLCRandomRead))
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return true;
+#else
         return TRUE;
+#endif
 
     else if (EQUAL(pszCap, OLCFastFeatureCount))
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return true;
+#else
         return TRUE;
+#endif
 
     else if (EQUAL(pszCap, OLCFastSpatialFilter))
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return false;
+#else
         return FALSE;
+#endif
 
     else if (EQUAL(pszCap, OLCFastGetExtent))
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return true;
+#else
         return TRUE;
+#endif
 
     else if (EQUAL(pszCap, OLCFastSetNextByIndex))
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return true;
+#else
         return TRUE;
+#endif
 
     else
+#if GDAL_VERSION_NUM >= GDAL_COMPUTE_VERSION(3,14,0)
+        return false;
+#else
         return FALSE;
+#endif
 }
 
 /************************************************************************/
